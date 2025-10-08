@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center mb-4">Feedback Records</h3>
+<table class="table table-bordered table-striped">
+  <thead>
+    <tr>
+      <th>ID</th><th>Name</th><th>Email</th><th>Course</th><th>Rating</th><th>Comments</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for f in feedbacks %}
+    <tr>
+      <td>{{ f[0] }}</td>
+      <td>{{ f[1] }}</td>
+      <td>{{ f[2] }}</td>
+      <td>{{ f[3] }}</td>
+      <td>{{ f[4] }}</td>
+      <td>{{ f[5] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
