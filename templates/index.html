@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h3 class="text-center mb-4">Submit Your Course Feedback</h3>
+
+{% if message %}
+<div class="alert alert-danger">{{ message }}</div>
+{% endif %}
+
+<form action="/submit" method="POST" id="feedbackForm" class="card p-4 shadow">
+  <div class="mb-3">
+    <label>Name</label>
+    <input type="text" name="name" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Email</label>
+    <input type="email" name="email" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Course</label>
+    <input type="text" name="course" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Rating (1-5)</label>
+    <input type="number" name="rating" min="1" max="5" class="form-control" required>
+  </div>
+  <div class="mb-3">
+    <label>Comments</label>
+    <textarea name="comments" class="form-control" rows="3"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary w-100">Submit Feedback</button>
+</form>
+{% endblock %}
